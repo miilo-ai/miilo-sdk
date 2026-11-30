@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "owner": "manual",
+  "sourceStatus": "In Review",
+  "sourceCategory": "in_progress",
+  "linksStatus": "available",
+  "links": [
+    {
+      "url": "https://github.com/example/app/pull/42",
+      "kind": "pull_request",
+      "provenance": "owner_confirmed"
+    }
+  ]
+}

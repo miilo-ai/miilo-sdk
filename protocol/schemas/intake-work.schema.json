@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Intake work context",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "owner",
+    "sourceStatus",
+    "sourceCategory",
+    "linksStatus",
+    "links"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "owner": {
+      "enum": [
+        "unclaimed",
+        "manual",
+        "factory"
+      ]
+    },
+    "sourceStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 512
+    },
+    "sourceCategory": {
+      "enum": [
+        "unknown",
+        "not_started",
+        "in_progress",
+        "done"
+      ]
+    },
+    "linksStatus": {
+      "enum": [
+        "available",
+        "unavailable",
+        "not_supported"
+      ]
+    },
+    "links": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "kind",
+          "provenance"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "pattern": "^https://[^/@?#\\s\\\\]+/[^\\s\\\\]*$"
+          },
+          "kind": {
+            "enum": [
+              "branch",
+              "pull_request"
+            ]
+          },
+          "provenance": {
+            "enum": [
+              "source_link",
+              "owner_confirmed"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

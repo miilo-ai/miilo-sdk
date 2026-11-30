@@ -197,3 +197,11 @@ def test_intake_metadata_is_additive_and_versioned():
     details["version"] = 2
     with pytest.raises(AssertionError):
         validate("intake-details.schema.json", details)
+
+
+def test_intake_work_context_is_separate_from_execution_authority():
+    value = load(FIXTURES / "intake-work.json")
+    validate("intake-work.schema.json", value)
+    value["owner"] = "someone_else"
+    with pytest.raises(AssertionError):
+        validate("intake-work.schema.json", value)

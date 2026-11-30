@@ -5,6 +5,29 @@ from .models import Contract
 
 INTAKE_EXTENSION = "io.miilo.intake"
 INTAKE_VERSION = 1
+INTAKE_WORK_EXTENSION = "io.miilo.intake.work"
+
+class IntakeWorkLink(Contract):
+    url: str = Field(min_length=9, max_length=2048)
+    kind: Literal["branch", "pull_request"]
+    provenance: Literal["source_link", "owner_confirmed"]
+
+    @field_validator("url")
+    @classmethod
+    def safe_url(cls, value: str) -> str:
+        from urllib.parse import urlsplit
+        p = urlsplit(value)
+        if p.scheme != "https" or not p.hostname or p.username or p.password or any(c.isspace() or ord(c) < 32 or c == "\\" for c in value):
+            raise ValueError("Unsafe work link")
+        return value
+
+class IntakeWorkContext(Contract):
+    version: Literal[1]
+    owner: Literal["unclaimed", "manual", "factory"]
+    source_status: str | None = Field(max_length=512)
+    source_category: Literal["unknown", "not_started", "in_progress", "done"]
+    links_status: Literal["available", "unavailable", "not_supported"]
+    links: list[IntakeWorkLink] = Field(max_length=32)
 
 class IntakeSource(Contract):
     connection_id: str = Field(min_length=1, max_length=512)

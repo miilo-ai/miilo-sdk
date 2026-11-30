@@ -42,3 +42,9 @@ an observation, never implicit permission to run code.
 See protocol/fixtures/intake-details.json and
 protocol/schemas/intake-details.schema.json for conformance data. These are
 synthetic and contain no deployment-specific information.
+
+## Ownership and source activity
+
+The additive `io.miilo.intake.work` extension separates `unclaimed`, `manual` and `factory` ownership from the existing decision/execution envelope. Source status/category and branch/PR references are observations, not proof that a worker is running. Links carry `source_link` or `owner_confirmed` provenance; they are not an authorized-repository list. An unavailable link lookup must remain distinguishable from no linked work.
+
+`intake.handle` records “I’m handling this”, optionally with a credential-free HTTPS branch/PR `workUrl`. `intake.release` removes that manual claim without starting work. `intake.handoff` explicitly transfers an in-flight candidate to the configured executor, subject to the same revision, enrollment and admission checks as acceptance. Clients must never substitute ordinary acceptance for a handoff confirmation. Older clients can retain their strict v1 details reader and ignore this separate extension; the backend still blocks unsafe acceptance.
